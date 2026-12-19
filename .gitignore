@@ -1,0 +1,42 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model weights (large binaries; download separately, see README)
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Datasets and generated audio (large binaries)
+jingju_data/
+jingju_lib/
+smoke_data/
+smoke_lib/
+runs/
+runs_dual/
+runs_full/
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# Local runtime / logs
+*.log
+.env
+.env.*
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

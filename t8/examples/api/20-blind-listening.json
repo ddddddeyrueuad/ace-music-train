@@ -1,0 +1,52 @@
+{
+  "1": {
+    "class_type": "AMF_CompareLoRA",
+    "inputs": {
+      "adapter": "",
+      "strength": 1,
+      "split": "train",
+      "song_index": 0,
+      "seed": 42,
+      "seconds": 12,
+      "flow_steps": 15,
+      "device": "auto",
+      "models": "auto"
+    }
+  },
+  "2": {
+    "class_type": "PreviewAudio",
+    "inputs": {
+      "audio": [
+        "1",
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "PreviewAudio",
+    "inputs": {
+      "audio": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "1",
+        2
+      ]
+    }
+  },
+  "5": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "1",
+        3
+      ]
+    }
+  }
+}

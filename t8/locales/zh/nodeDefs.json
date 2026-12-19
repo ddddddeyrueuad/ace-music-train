@@ -1,0 +1,1161 @@
+{
+  "AMF_Generate": {
+    "display_name": "ACE Music · 音乐生成",
+    "inputs": {
+      "caption": {
+        "name": "音乐描述"
+      },
+      "lyrics": {
+        "name": "歌词"
+      },
+      "duration": {
+        "name": "时长（秒）"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "batch": {
+        "name": "生成数量"
+      },
+      "write_score": {
+        "name": "先生成乐谱"
+      },
+      "score": {
+        "name": "指定 ABC 乐谱"
+      },
+      "runtime": {
+        "name": "运行配置"
+      },
+      "sampling": {
+        "name": "采样设置"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "ABC 乐谱"
+      },
+      "2": {
+        "name": "编曲计划"
+      },
+      "3": {
+        "name": "种子"
+      },
+      "4": {
+        "name": "秒数"
+      },
+      "5": {
+        "name": "会话 ID"
+      },
+      "6": {
+        "name": "元数据"
+      }
+    }
+  },
+  "AMF_Queue": {
+    "display_name": "ACE Music · 后台生成",
+    "inputs": {
+      "caption": {
+        "name": "音乐描述"
+      },
+      "lyrics": {
+        "name": "歌词"
+      },
+      "duration": {
+        "name": "时长（秒）"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "batch": {
+        "name": "生成数量"
+      },
+      "write_score": {
+        "name": "先生成乐谱"
+      },
+      "score": {
+        "name": "指定 ABC 乐谱"
+      },
+      "runtime": {
+        "name": "运行配置"
+      },
+      "sampling": {
+        "name": "采样设置"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "会话 ID"
+      }
+    }
+  },
+  "AMF_Control": {
+    "display_name": "ACE Music · 控制任务",
+    "inputs": {
+      "session": {
+        "name": "会话 ID"
+      },
+      "action": {
+        "name": "操作"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "会话 ID"
+      },
+      "1": {
+        "name": "状态"
+      },
+      "2": {
+        "name": "详情"
+      }
+    }
+  },
+  "AMF_Load": {
+    "display_name": "ACE Music · 加载模型",
+    "inputs": {
+      "models": {
+        "name": "模型目录"
+      },
+      "runtime": {
+        "name": "语言模型后端"
+      },
+      "precision": {
+        "name": "精度"
+      },
+      "audio_backend": {
+        "name": "音频后端"
+      },
+      "device": {
+        "name": "设备"
+      },
+      "gpu": {
+        "name": "显卡序号"
+      },
+      "loop_depth": {
+        "name": "循环深度"
+      },
+      "staged": {
+        "name": "分阶段加载"
+      },
+      "low_vram": {
+        "name": "低显存"
+      },
+      "decoder_half": {
+        "name": "半精度解码"
+      },
+      "split_vocab": {
+        "name": "拆分词表"
+      },
+      "kv_mib": {
+        "name": "KV 缓存（MiB）"
+      },
+      "gpu_share": {
+        "name": "显存比例"
+      },
+      "audio_gib": {
+        "name": "音频预算（GiB）"
+      },
+      "drafter": {
+        "name": "草稿模型"
+      },
+      "draft_text": {
+        "name": "文本草稿长度"
+      },
+      "draft_music": {
+        "name": "音乐草稿长度"
+      },
+      "compile_audio": {
+        "name": "编译音频模型"
+      },
+      "load": {
+        "name": "加载方式"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "运行配置"
+      },
+      "1": {
+        "name": "生效配置"
+      }
+    }
+  },
+  "AMF_Sampling": {
+    "display_name": "ACE Music · 采样与编曲",
+    "inputs": {
+      "bpm": {
+        "name": "速度 BPM"
+      },
+      "keyscale": {
+        "name": "调性"
+      },
+      "timesignature": {
+        "name": "拍号"
+      },
+      "max_duration": {
+        "name": "最长时长（秒）"
+      },
+      "sampler": {
+        "name": "采样器"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg_scale": {
+        "name": "引导强度"
+      },
+      "redo": {
+        "name": "接缝重算"
+      },
+      "score_batch": {
+        "name": "每批小节数"
+      },
+      "streaming": {
+        "name": "流式分段"
+      },
+      "concurrency": {
+        "name": "并发数"
+      },
+      "plan_temperature": {
+        "name": "计划 · 温度"
+      },
+      "plan_top_k": {
+        "name": "计划 · Top K"
+      },
+      "plan_top_p": {
+        "name": "计划 · Top P"
+      },
+      "plan_penalty": {
+        "name": "计划 · 重复惩罚"
+      },
+      "plan_window": {
+        "name": "计划 · 惩罚窗口"
+      },
+      "abc_temperature": {
+        "name": "乐谱 · 温度"
+      },
+      "abc_top_k": {
+        "name": "乐谱 · Top K"
+      },
+      "abc_top_p": {
+        "name": "乐谱 · Top P"
+      },
+      "abc_penalty": {
+        "name": "乐谱 · 重复惩罚"
+      },
+      "abc_window": {
+        "name": "乐谱 · 惩罚窗口"
+      },
+      "music_temperature": {
+        "name": "音乐 · 温度"
+      },
+      "music_top_k": {
+        "name": "音乐 · Top K"
+      },
+      "music_top_p": {
+        "name": "音乐 · Top P"
+      },
+      "music_penalty": {
+        "name": "音乐 · 重复惩罚"
+      },
+      "music_window": {
+        "name": "音乐 · 惩罚窗口"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "采样设置"
+      },
+      "1": {
+        "name": "参数"
+      }
+    }
+  },
+  "AMF_Prompt": {
+    "display_name": "ACE Music · 提示词库",
+    "inputs": {
+      "library": {
+        "name": "来源"
+      },
+      "identifier": {
+        "name": "编号"
+      },
+      "language": {
+        "name": "语言"
+      },
+      "family": {
+        "name": "类别"
+      },
+      "style": {
+        "name": "风格"
+      },
+      "keyword": {
+        "name": "关键词"
+      },
+      "tags": {
+        "name": "追加标签"
+      },
+      "caption": {
+        "name": "音乐描述"
+      },
+      "lyrics": {
+        "name": "歌词"
+      },
+      "save": {
+        "name": "收藏提示词"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音乐描述"
+      },
+      "1": {
+        "name": "歌词"
+      },
+      "2": {
+        "name": "编号"
+      },
+      "3": {
+        "name": "提示词记录"
+      }
+    }
+  },
+  "AMF_WriteScore": {
+    "display_name": "ACE Music · 生成 ABC 乐谱",
+    "inputs": {
+      "caption": {
+        "name": "音乐描述"
+      },
+      "lyrics": {
+        "name": "歌词"
+      },
+      "duration": {
+        "name": "时长（秒）"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "batch": {
+        "name": "生成数量"
+      },
+      "runtime": {
+        "name": "运行配置"
+      },
+      "sampling": {
+        "name": "采样设置"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "ABC 乐谱"
+      },
+      "1": {
+        "name": "编曲计划"
+      },
+      "2": {
+        "name": "种子"
+      },
+      "3": {
+        "name": "秒数"
+      },
+      "4": {
+        "name": "会话 ID"
+      },
+      "5": {
+        "name": "元数据"
+      }
+    }
+  },
+  "AMF_Plan": {
+    "display_name": "ACE Music · 编曲计划",
+    "inputs": {
+      "caption": {
+        "name": "音乐描述"
+      },
+      "lyrics": {
+        "name": "歌词"
+      },
+      "duration": {
+        "name": "时长（秒）"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "batch": {
+        "name": "生成数量"
+      },
+      "runtime": {
+        "name": "运行配置"
+      },
+      "sampling": {
+        "name": "采样设置"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "ABC 乐谱"
+      },
+      "1": {
+        "name": "编曲计划"
+      },
+      "2": {
+        "name": "种子"
+      },
+      "3": {
+        "name": "秒数"
+      },
+      "4": {
+        "name": "会话 ID"
+      },
+      "5": {
+        "name": "元数据"
+      }
+    }
+  },
+  "AMF_ScoreEditor": {
+    "display_name": "ACE Music · 编辑 ABC 乐谱",
+    "inputs": {
+      "edited": {
+        "name": "修改后的 ABC"
+      },
+      "original": {
+        "name": "原始 ABC"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "ABC 乐谱"
+      }
+    }
+  },
+  "AMF_Transcribe": {
+    "display_name": "ACE Music · 音频转谱",
+    "inputs": {
+      "session": {
+        "name": "会话 ID"
+      },
+      "audio": {
+        "name": "音频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "ABC 乐谱"
+      },
+      "1": {
+        "name": "秒数"
+      },
+      "2": {
+        "name": "歌词"
+      },
+      "3": {
+        "name": "会话 ID"
+      },
+      "4": {
+        "name": "详情"
+      }
+    }
+  },
+  "AMF_Cover": {
+    "display_name": "ACE Music · 按谱改编",
+    "inputs": {
+      "session": {
+        "name": "会话 ID"
+      },
+      "caption": {
+        "name": "音乐描述"
+      },
+      "lyrics": {
+        "name": "歌词"
+      },
+      "lyrics_mode": {
+        "name": "歌词来源"
+      },
+      "duration": {
+        "name": "时长（秒）"
+      },
+      "length": {
+        "name": "时长来源"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "batch": {
+        "name": "生成数量"
+      },
+      "score": {
+        "name": "指定 ABC 乐谱"
+      },
+      "audio": {
+        "name": "音频"
+      },
+      "runtime": {
+        "name": "运行配置"
+      },
+      "sampling": {
+        "name": "采样设置"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "ABC 乐谱"
+      },
+      "2": {
+        "name": "编曲计划"
+      },
+      "3": {
+        "name": "种子"
+      },
+      "4": {
+        "name": "秒数"
+      },
+      "5": {
+        "name": "会话 ID"
+      },
+      "6": {
+        "name": "元数据"
+      }
+    }
+  },
+  "AMF_Retake": {
+    "display_name": "ACE Music · 从指定位置重做",
+    "inputs": {
+      "session": {
+        "name": "会话 ID"
+      },
+      "cut": {
+        "name": "切点方式"
+      },
+      "seconds": {
+        "name": "重做起点（秒）"
+      },
+      "abc_prefix": {
+        "name": "保留的 ABC 前缀"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "music": {
+        "name": "生成音频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "ABC 乐谱"
+      },
+      "2": {
+        "name": "编曲计划"
+      },
+      "3": {
+        "name": "种子"
+      },
+      "4": {
+        "name": "秒数"
+      },
+      "5": {
+        "name": "会话 ID"
+      },
+      "6": {
+        "name": "元数据"
+      }
+    }
+  },
+  "AMF_Resume": {
+    "display_name": "ACE Music · 继续生成",
+    "inputs": {
+      "session": {
+        "name": "会话 ID"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "ABC 乐谱"
+      },
+      "2": {
+        "name": "编曲计划"
+      },
+      "3": {
+        "name": "种子"
+      },
+      "4": {
+        "name": "秒数"
+      },
+      "5": {
+        "name": "会话 ID"
+      },
+      "6": {
+        "name": "元数据"
+      }
+    }
+  },
+  "AMF_ReadSession": {
+    "display_name": "ACE Music · 读取歌曲",
+    "inputs": {
+      "session": {
+        "name": "会话 ID"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "ABC 乐谱"
+      },
+      "2": {
+        "name": "编曲计划"
+      },
+      "3": {
+        "name": "种子"
+      },
+      "4": {
+        "name": "秒数"
+      },
+      "5": {
+        "name": "会话 ID"
+      },
+      "6": {
+        "name": "元数据"
+      }
+    }
+  },
+  "AMF_Export": {
+    "display_name": "ACE Music · 导出成品",
+    "inputs": {
+      "session": {
+        "name": "会话 ID"
+      },
+      "format": {
+        "name": "格式"
+      },
+      "prefix": {
+        "name": "文件名前缀"
+      },
+      "metadata": {
+        "name": "附带元数据"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文件路径"
+      }
+    }
+  },
+  "AMF_Artwork": {
+    "display_name": "ACE Music · 歌曲封面",
+    "inputs": {
+      "session": {
+        "name": "会话 ID"
+      },
+      "image": {
+        "name": "图像"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      }
+    }
+  },
+  "AMF_Diagnostics": {
+    "display_name": "ACE Music · 环境检查",
+    "inputs": {
+      "runtime": {
+        "name": "运行配置"
+      },
+      "verify": {
+        "name": "完整校验"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "报告"
+      }
+    }
+  },
+  "AMF_Release": {
+    "display_name": "ACE Music · 释放模型",
+    "inputs": {
+      "after": {
+        "name": "完成后释放"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "状态"
+      }
+    }
+  },
+  "AMF_History": {
+    "display_name": "ACE Music · 查找歌曲",
+    "inputs": {
+      "keyword": {
+        "name": "关键词"
+      },
+      "status": {
+        "name": "状态"
+      },
+      "index": {
+        "name": "匹配序号"
+      },
+      "sort": {
+        "name": "排序"
+      },
+      "workspace": {
+        "name": "工作区 ID"
+      },
+      "playlist": {
+        "name": "歌单 ID"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "会话 ID"
+      },
+      "1": {
+        "name": "匹配列表"
+      },
+      "2": {
+        "name": "音乐描述"
+      },
+      "3": {
+        "name": "歌词"
+      },
+      "4": {
+        "name": "ABC 乐谱"
+      },
+      "5": {
+        "name": "种子"
+      }
+    }
+  },
+  "AMF_Library": {
+    "display_name": "ACE Music · 管理曲库",
+    "inputs": {
+      "action": {
+        "name": "操作"
+      },
+      "session": {
+        "name": "会话 ID"
+      },
+      "name": {
+        "name": "名称"
+      },
+      "collection_id": {
+        "name": "工作区或歌单 ID"
+      },
+      "rating": {
+        "name": "评分"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "报告"
+      },
+      "1": {
+        "name": "会话 ID"
+      }
+    }
+  },
+  "AMF_ScorePreview": {
+    "display_name": "ACE Music · 乐谱预览",
+    "inputs": {
+      "abc": {
+        "name": "ABC 乐谱"
+      },
+      "view": {
+        "name": "显示方式"
+      },
+      "page": {
+        "name": "页码"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      },
+      "1": {
+        "name": "音频"
+      },
+      "2": {
+        "name": "总页数"
+      }
+    }
+  },
+  "AMF_TrainingData": {
+    "display_name": "ACE Music · 准备训练数据",
+    "inputs": {
+      "task": {
+        "name": "训练目标"
+      },
+      "sessions": {
+        "name": "会话 ID 列表"
+      },
+      "rights": {
+        "name": "数据来源与授权说明"
+      },
+      "validation": {
+        "name": "验证集比例"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "abc_pairs": {
+        "name": "写谱配对数据（JSON）"
+      },
+      "models": {
+        "name": "模型目录"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据集 ID"
+      },
+      "1": {
+        "name": "报告"
+      }
+    }
+  },
+  "AMF_TrainLoRA": {
+    "display_name": "ACE Music · 训练 LoRA",
+    "inputs": {
+      "dataset": {
+        "name": "数据集 ID"
+      },
+      "models": {
+        "name": "模型目录"
+      },
+      "execution": {
+        "name": "执行方式"
+      },
+      "device": {
+        "name": "设备"
+      },
+      "rank": {
+        "name": "LoRA 秩"
+      },
+      "train_steps": {
+        "name": "训练步数"
+      },
+      "lr": {
+        "name": "学习率"
+      },
+      "accumulation": {
+        "name": "梯度累积"
+      },
+      "optim": {
+        "name": "优化器"
+      },
+      "recompute": {
+        "name": "梯度检查点"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "layers": {
+        "name": "末尾训练层数"
+      },
+      "save_every": {
+        "name": "保存间隔（0 自动）"
+      },
+      "patience": {
+        "name": "早停等待次数（0 关闭）"
+      },
+      "min_delta": {
+        "name": "最小改善量"
+      },
+      "save_lora": {
+        "name": "保存到共享 LoRA 目录"
+      },
+      "lora_name": {
+        "name": "文件名（留空自动命名）"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "适配器 ID"
+      },
+      "1": {
+        "name": "报告"
+      }
+    }
+  },
+  "AMF_LoadLoRA": {
+    "display_name": "ACE Music · 加载 LoRA",
+    "inputs": {
+      "adapter": {
+        "name": "适配器 ID"
+      },
+      "strength": {
+        "name": "LoRA 强度"
+      },
+      "runtime": {
+        "name": "运行配置"
+      },
+      "lora_file": {
+        "name": "LoRA 文件"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "运行配置"
+      },
+      "1": {
+        "name": "生效配置"
+      }
+    }
+  },
+  "AMF_CompareLoRA": {
+    "display_name": "ACE Music · LoRA 盲听对比",
+    "inputs": {
+      "adapter": {
+        "name": "适配器 ID"
+      },
+      "strength": {
+        "name": "LoRA 强度"
+      },
+      "split": {
+        "name": "试听数据集"
+      },
+      "song_index": {
+        "name": "曲目序号（从 0 开始）"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "seconds": {
+        "name": "试听秒数（0 为整曲）"
+      },
+      "flow_steps": {
+        "name": "声学采样步数"
+      },
+      "device": {
+        "name": "设备"
+      },
+      "models": {
+        "name": "模型目录"
+      },
+      "lora_file": {
+        "name": "LoRA 文件"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "试听 A"
+      },
+      "1": {
+        "name": "试听 B"
+      },
+      "2": {
+        "name": "盲听 ID"
+      },
+      "3": {
+        "name": "报告"
+      }
+    }
+  },
+  "AMF_RateLoRA": {
+    "display_name": "ACE Music · 记录听感并揭晓",
+    "inputs": {
+      "comparison": {
+        "name": "盲听 ID"
+      },
+      "preference": {
+        "name": "偏好"
+      },
+      "timbre": {
+        "name": "音色变化"
+      },
+      "clarity": {
+        "name": "歌词清晰度"
+      },
+      "beat": {
+        "name": "节拍稳定性"
+      },
+      "distortion": {
+        "name": "失真"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "报告"
+      }
+    }
+  },
+  "AMF_MergeLoRA": {
+    "display_name": "ACE Music · 另存合并模型",
+    "inputs": {
+      "adapter": {
+        "name": "适配器 ID"
+      },
+      "strength": {
+        "name": "LoRA 强度"
+      },
+      "models": {
+        "name": "模型目录"
+      },
+      "save_copy": {
+        "name": "写入独立模型副本"
+      },
+      "lora_file": {
+        "name": "LoRA 文件"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型路径"
+      }
+    }
+  },
+  "AMF_RecordingData": {
+    "display_name": "ACE Music · 整曲录音训练数据（研究）",
+    "inputs": {
+      "audio": {
+        "name": "完整歌曲"
+      },
+      "task": {
+        "name": "训练目标"
+      },
+      "caption": {
+        "name": "人声与曲风说明"
+      },
+      "lyrics": {
+        "name": "全曲歌词"
+      },
+      "rights": {
+        "name": "来源与训练授权"
+      },
+      "device": {
+        "name": "设备"
+      },
+      "models": {
+        "name": "模型目录"
+      },
+      "score": {
+        "name": "指定 ABC 乐谱"
+      },
+      "bpm": {
+        "name": "速度 BPM"
+      },
+      "timesignature": {
+        "name": "拍号"
+      },
+      "keyscale": {
+        "name": "调性"
+      },
+      "song": {
+        "name": "曲名（同曲同名）"
+      },
+      "previous": {
+        "name": "之前的录音"
+      },
+      "validation": {
+        "name": "验证集比例"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "数据集 ID"
+      },
+      "1": {
+        "name": "报告"
+      }
+    }
+  },
+  "AMF_RecordingItem": {
+    "display_name": "ACE Music · 追加带谱录音",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "caption": {
+        "name": "音乐描述"
+      },
+      "lyrics": {
+        "name": "歌词"
+      },
+      "score": {
+        "name": "指定 ABC 乐谱"
+      },
+      "bpm": {
+        "name": "速度 BPM"
+      },
+      "timesignature": {
+        "name": "拍号"
+      },
+      "keyscale": {
+        "name": "调性"
+      },
+      "song": {
+        "name": "曲名（同曲同名）"
+      },
+      "previous": {
+        "name": "之前的录音"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "录音组"
+      }
+    }
+  },
+  "AMF_SelectCheckpoint": {
+    "display_name": "ACE Music · 选择训练检查点",
+    "inputs": {
+      "report": {
+        "name": "报告"
+      },
+      "checkpoint_step": {
+        "name": "检查点步数（-1 推荐）"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "适配器 ID"
+      },
+      "1": {
+        "name": "报告"
+      }
+    }
+  },
+  "AMF_DualLoRA": {
+    "display_name": "ACE Music · 双 LoRA · 音乐与声学",
+    "inputs": {
+      "music_lora": {
+        "name": "音乐 / 写谱 LoRA"
+      },
+      "music_strength": {
+        "name": "音乐 / 写谱强度"
+      },
+      "dit_lora": {
+        "name": "声学 DiT LoRA"
+      },
+      "dit_strength": {
+        "name": "声学强度"
+      },
+      "runtime": {
+        "name": "运行配置"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "运行配置"
+      },
+      "1": {
+        "name": "生效配置"
+      }
+    }
+  }
+}

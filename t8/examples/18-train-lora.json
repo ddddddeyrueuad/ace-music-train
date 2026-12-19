@@ -1,0 +1,268 @@
+{
+  "id": "00fde0fe-5986-5922-ae5f-766d0a5e2719",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "AMF_TrainingData",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        395,
+        465
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "dataset",
+          "type": "STRING",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            4
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AMF_TrainingData"
+      },
+      "widgets_values": [
+        "music",
+        "",
+        "",
+        0.2,
+        42,
+        "fixed",
+        "",
+        "auto"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "AMF_TrainLoRA",
+      "pos": [
+        485,
+        80
+      ],
+      "size": [
+        355,
+        520
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "dataset",
+          "type": "STRING",
+          "link": 1,
+          "widget": {
+            "name": "dataset"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "adapter",
+          "type": "STRING",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            3
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AMF_TrainLoRA"
+      },
+      "widgets_values": [
+        "",
+        "auto",
+        "in process",
+        "auto",
+        "8",
+        10,
+        0.0003,
+        1,
+        "auto",
+        true,
+        42,
+        "fixed",
+        "1",
+        0,
+        0,
+        0.0
+      ]
+    },
+    {
+      "id": 3,
+      "type": "PreviewAny",
+      "pos": [
+        900,
+        80
+      ],
+      "size": [
+        390,
+        150
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "保存适配器 ID · Keep this adapter ID"
+    },
+    {
+      "id": 4,
+      "type": "PreviewAny",
+      "pos": [
+        900,
+        300
+      ],
+      "size": [
+        390,
+        330
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "pos": [
+        40,
+        610
+      ],
+      "size": [
+        395,
+        160
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      1,
+      1,
+      5,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.91,
+      "offset": [
+        77,
+        88
+      ]
+    }
+  },
+  "version": 0.4
+}

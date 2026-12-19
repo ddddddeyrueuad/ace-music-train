@@ -1,0 +1,22 @@
+{
+  "1": {
+    "class_type": "AMF_RateLoRA",
+    "inputs": {
+      "comparison": "",
+      "preference": "tie",
+      "timbre": "",
+      "clarity": "",
+      "beat": "",
+      "distortion": ""
+    }
+  },
+  "2": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "1",
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[project]
+name = "ace-music-v1-flash-t8"
+version = "1.7.3"
+description = "31 native ComfyUI nodes for ACE Music v1 Flash. Generate songs, edit ABC scores, train and load LoRAs from models/loras and export audio. ACE Music https://acemusic.ai"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["soundfile>=0.12", "tinytag>=2", "loguru>=0.7"]
+
+[project.urls]
+Repository = "https://github.com/T8mars/Comfyui-ACE-Music-V1-Flash-T8"
+Documentation = "https://github.com/T8mars/Comfyui-ACE-Music-V1-Flash-T8/blob/main/README.en.md"
+"Bug Tracker" = "https://github.com/T8mars/Comfyui-ACE-Music-V1-Flash-T8/issues"
+Models = "https://huggingface.co/t8star/ACE-Music-V1-Flash-Comfy"
+
+[tool.comfy]
+PublisherId = "t8star"
+DisplayName = "ACE Music V1 Flash · T8star-Aix"
+
+[tool.ruff]
+line-length = 116
+exclude = ["engine", ".dev", ".runtime", "tests/model_fixture.py"]

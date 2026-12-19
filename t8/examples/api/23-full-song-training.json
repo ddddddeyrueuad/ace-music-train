@@ -1,0 +1,95 @@
+{
+  "1": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": ""
+    }
+  },
+  "2": {
+    "class_type": "AMF_RecordingData",
+    "inputs": {
+      "audio": [
+        "1",
+        0
+      ],
+      "task": "dit",
+      "caption": "",
+      "lyrics": "",
+      "rights": "",
+      "device": "auto",
+      "models": "auto"
+    }
+  },
+  "3": {
+    "class_type": "AMF_TrainLoRA",
+    "inputs": {
+      "dataset": [
+        "2",
+        0
+      ],
+      "models": "auto",
+      "execution": "in process",
+      "device": "auto",
+      "rank": "8",
+      "train_steps": 10,
+      "lr": 0.0003,
+      "accumulation": 1,
+      "optim": "auto",
+      "recompute": true,
+      "seed": 42
+    }
+  },
+  "4": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "3",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "AMF_CompareLoRA",
+    "inputs": {
+      "adapter": [
+        "3",
+        0
+      ],
+      "strength": 1,
+      "split": "train",
+      "song_index": 0,
+      "seed": 2026,
+      "seconds": 0,
+      "flow_steps": 15,
+      "device": "auto",
+      "models": "auto"
+    }
+  },
+  "6": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "5",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "PreviewAudio",
+    "inputs": {
+      "audio": [
+        "5",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "PreviewAudio",
+    "inputs": {
+      "audio": [
+        "5",
+        1
+      ]
+    }
+  }
+}

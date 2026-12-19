@@ -1,0 +1,437 @@
+{
+  "id": "db7a4ebc-de2f-5476-a1e5-2d2f1044cb79",
+  "revision": 0,
+  "last_node_id": 8,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadAudio",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        344,
+        218
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "录音 1 · Track 1"
+    },
+    {
+      "id": 2,
+      "type": "LoadAudio",
+      "pos": [
+        500,
+        80
+      ],
+      "size": [
+        344,
+        218
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "录音 2 · Track 2"
+    },
+    {
+      "id": 3,
+      "type": "AMF_RecordingItem",
+      "pos": [
+        40,
+        360
+      ],
+      "size": [
+        410,
+        580
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 1
+        },
+        {
+          "name": "previous",
+          "type": "AMF_RECORDINGS",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "recordings",
+          "type": "AMF_RECORDINGS",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AMF_RecordingItem"
+      },
+      "widgets_values": [
+        "",
+        "",
+        "",
+        0,
+        0,
+        "",
+        "song-1"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "AMF_RecordingData",
+      "pos": [
+        500,
+        360
+      ],
+      "size": [
+        410,
+        660
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 2
+        },
+        {
+          "name": "previous",
+          "type": "AMF_RECORDINGS",
+          "link": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dataset",
+          "type": "STRING",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AMF_RecordingData"
+      },
+      "widgets_values": [
+        "music",
+        "",
+        "",
+        "",
+        "auto",
+        "auto",
+        "",
+        0,
+        0,
+        "",
+        "song-2",
+        0.5
+      ],
+      "title": "填写录音对应的 ABC 和授权 · Music"
+    },
+    {
+      "id": 5,
+      "type": "AMF_TrainLoRA",
+      "pos": [
+        965,
+        80
+      ],
+      "size": [
+        355,
+        520
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "dataset",
+          "type": "STRING",
+          "link": 4,
+          "widget": {
+            "name": "dataset"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "adapter",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            5,
+            6
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AMF_TrainLoRA"
+      },
+      "widgets_values": [
+        "",
+        "auto",
+        "in process",
+        "auto",
+        "32",
+        96,
+        4e-05,
+        1,
+        "auto",
+        true,
+        42,
+        "fixed",
+        "4",
+        24,
+        2,
+        0.0
+      ]
+    },
+    {
+      "id": 6,
+      "type": "PreviewAny",
+      "pos": [
+        965,
+        645
+      ],
+      "size": [
+        360,
+        380
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "训练记录与保存步数 · Checkpoints"
+    },
+    {
+      "id": 7,
+      "type": "AMF_SelectCheckpoint",
+      "pos": [
+        1375,
+        80
+      ],
+      "size": [
+        350,
+        230
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "report",
+          "type": "STRING",
+          "link": 6,
+          "widget": {
+            "name": "report"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "adapter",
+          "type": "STRING",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AMF_SelectCheckpoint"
+      },
+      "widgets_values": [
+        "",
+        -1
+      ]
+    },
+    {
+      "id": 8,
+      "type": "PreviewAny",
+      "pos": [
+        1375,
+        375
+      ],
+      "size": [
+        355,
+        175
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "权重 ID · 用于 19 / 20 / 25"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "AUDIO"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      0,
+      "AUDIO"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      1,
+      "AMF_RECORDINGS"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      5,
+      1,
+      6,
+      0,
+      "STRING"
+    ],
+    [
+      6,
+      5,
+      1,
+      7,
+      0,
+      "STRING"
+    ],
+    [
+      7,
+      7,
+      0,
+      8,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.68,
+      "offset": [
+        101,
+        139
+      ]
+    }
+  },
+  "version": 0.4
+}

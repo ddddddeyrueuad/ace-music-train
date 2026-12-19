@@ -1,0 +1,20 @@
+{
+  "1": {
+    "class_type": "AMF_MergeLoRA",
+    "inputs": {
+      "adapter": "",
+      "strength": 1,
+      "models": "auto",
+      "save_copy": false
+    }
+  },
+  "2": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "1",
+        0
+      ]
+    }
+  }
+}

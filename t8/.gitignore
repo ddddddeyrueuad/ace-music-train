@@ -1,0 +1,15 @@
+.dev/
+.runtime/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+*.log
+/启动本机ComfyUI.cmd
+.env
+.env.*
+*.safetensors
+*.amf-part
+*.sqlite*

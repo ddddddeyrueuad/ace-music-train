@@ -1,0 +1,97 @@
+{
+  "1": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": ""
+    }
+  },
+  "2": {
+    "class_type": "LoadAudio",
+    "inputs": {
+      "audio": ""
+    }
+  },
+  "3": {
+    "class_type": "AMF_RecordingItem",
+    "inputs": {
+      "audio": [
+        "1",
+        0
+      ],
+      "caption": "",
+      "lyrics": "",
+      "song": "song-1"
+    }
+  },
+  "4": {
+    "class_type": "AMF_RecordingData",
+    "inputs": {
+      "audio": [
+        "2",
+        0
+      ],
+      "task": "music",
+      "caption": "",
+      "lyrics": "",
+      "rights": "",
+      "device": "auto",
+      "models": "auto",
+      "song": "song-2",
+      "previous": [
+        "3",
+        0
+      ],
+      "validation": 0.5
+    }
+  },
+  "5": {
+    "class_type": "AMF_TrainLoRA",
+    "inputs": {
+      "dataset": [
+        "4",
+        0
+      ],
+      "models": "auto",
+      "execution": "in process",
+      "device": "auto",
+      "rank": "32",
+      "train_steps": 96,
+      "lr": 4e-05,
+      "accumulation": 1,
+      "optim": "auto",
+      "recompute": true,
+      "seed": 42,
+      "layers": "4",
+      "save_every": 24,
+      "patience": 2
+    }
+  },
+  "6": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "5",
+        1
+      ]
+    }
+  },
+  "7": {
+    "class_type": "AMF_SelectCheckpoint",
+    "inputs": {
+      "report": [
+        "5",
+        1
+      ],
+      "checkpoint_step": -1
+    }
+  },
+  "8": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "7",
+        0
+      ]
+    }
+  }
+}

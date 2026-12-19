@@ -1,0 +1,44 @@
+{
+  "1": {
+    "class_type": "AMF_DualLoRA",
+    "inputs": {
+      "music_lora": "(none)",
+      "music_strength": 0.27,
+      "dit_lora": "(none)",
+      "dit_strength": 0.8
+    }
+  },
+  "2": {
+    "class_type": "AMF_Generate",
+    "inputs": {
+      "caption": "Mandarin pop, warm vocal, acoustic guitar, soft piano, 88 BPM",
+      "lyrics": "[Verse]\n晚风吹过旧车站\n你把星光装进口袋\n[Chorus]\n等第一班清晨醒来\n我们沿着海岸看花开",
+      "duration": 20,
+      "seed": 702,
+      "batch": 1,
+      "write_score": false,
+      "runtime": [
+        "1",
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "PreviewAudio",
+    "inputs": {
+      "audio": [
+        "2",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "1",
+        1
+      ]
+    }
+  }
+}

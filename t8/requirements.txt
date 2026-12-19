@@ -1,0 +1,4 @@
+# Keep the host's torch, CUDA, numpy and transformers. Qwen3.5 is checked on demand.
+soundfile>=0.12
+tinytag>=2
+loguru>=0.7
